@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 31.1-jre-backpatch-00002
+release: 31.1-jre-backpatch-00003
 baseline: v31.1-jre+backpatch.baseline
 fixes:
   - cve: CVE-2020-8908
@@ -18,12 +18,20 @@ fixes:
     basis: adapted
     artifacts:
       - com.google.guava:guava
-    note: New in this release; ported onto 31.1-jre; fixed at 31.1-jre-backpatch-00002 (backpatch-guava@da6ed43..341d206).
+    note: Carried from 31.1-jre-backpatch-00002; ported onto 31.1-jre; fixed at 31.1-jre-backpatch-00002 (backpatch-guava@da6ed43..341d206).
+  - cve: CVE-2026-102554
+    upstream_fix_url: https://github.com/google/guava/commit/a0d0c36432c4cc7aa4b5063bab9f20d3d18fe9fc
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-102554
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-guava/commit/19447c1
+    basis: adapted
+    artifacts:
+      - com.google.guava:guava
+    note: New in this release; ported onto 31.1-jre; fixed at 31.1-jre-backpatch-00003 (backpatch-guava@19447c1).
 tests:
-  commit: 341d2066084e310162b2f2ffcd64eb2f18f7fa28
+  commit: 19447c1b80346ec7b0c8099bbe5d86d171f272bf
   command: mvn -B -T1 -pl guava,guava-testlib,guava-tests -am -Dmaven.javadoc.skip=true -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 11.0.20 2023-07-18 LTS, Apache Maven 3.9.16
-  report: guava-31.1-jre-backpatch-00002-tests.zip
-  report_sha256: 5fcf25bacb61698ed82b101fd2affb6b3cd87793eaf47fedc0aeeec39320bb2f
+  report: guava-31.1-jre-backpatch-00003-tests.zip
+  report_sha256: 6af866d9293f9e5e088dd4d846ae5e0af5994bfe37af79947c446cbe74d099c8
   result: pass
-  note: 1713752 tests at the patch commit, 515 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 11.0.20 (Central's 31.1-jre jar names Build-Jdk 11.0.12).
+  note: 1713755 tests at the patch commit, 515 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 11.0.20 (Central's 31.1-jre jar names Build-Jdk 11.0.12).
